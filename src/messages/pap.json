@@ -1,0 +1,89 @@
+{
+  "app": { "name": "MI LOT", "tagline": "Maneho di Lot Digital" },
+  "common": {
+    "save": "Warda", "saving": "Wardando…", "cancel": "Kanselá", "delete": "Kita", "remove": "Kita", "add": "Agregá",
+    "edit": "Kambia", "yes": "Si", "no": "No", "loading": "Ta karga…", "search": "Buska", "language": "Idioma",
+    "theme": "Tema", "light": "Kla", "dark": "Skur", "system": "Sistema", "signOut": "Sali", "account": "Mi kuenta",
+    "active": "Aktivo", "inactive": "Inaktivo", "comingIn": "Ta bini den fase {phase}", "saved": "Wardá.",
+    "close": "Sera", "back": "Bai bèk", "required": "Obligatorio", "optional": "opshonal", "none": "Ningun"
+  },
+  "nav": {
+    "dashboard": "Dashboard", "campaigns": "Kampaña", "numbers": "Number di lot", "register": "Registrashon lihé",
+    "customers": "Kliente", "payments": "Pago", "designer": "Disenjo di lot", "messages": "Mensahe di WhatsApp",
+    "results": "Resultado", "reports": "Rapòrt", "users": "Usuario", "settings": "Konfigurashon", "more": "Mas", "menu": "Menu"
+  },
+  "roles": { "super_admin": "Super Atministradó", "admin": "Atministradó", "sales_agent": "Bendedó", "viewer": "Spektadó" },
+  "auth": {
+    "loginTitle": "Drenta", "loginSubtitle": "Akseso pa personal di MI LOT", "email": "E-mail", "password": "Kontraseña",
+    "fullName": "Nòmber kompleto", "signIn": "Drenta", "signingIn": "Ta drenta…", "forgot": "Lubidá bo kontraseña?",
+    "noAccount": "Bo organisashon a invitá bo?", "createAccount": "Traha bo kuenta",
+    "signupTitle": "Traha bo kuenta", "signupSubtitle": "Usa e direkshon di e-mail ku bo atministradó a invitá.",
+    "signUp": "Traha kuenta", "haveAccount": "Bo tin un kuenta kaba?", "checkEmail": "Wak bo e-mail pa konfirmá bo kuenta, despues drenta.",
+    "forgotTitle": "Kambia bo kontraseña", "forgotSubtitle": "Nos ta manda bo un link pa skohe un kontraseña nobo.",
+    "sendLink": "Manda link", "linkSent": "Si tin un kuenta ku e e-mail ei, un link ta bini.",
+    "resetTitle": "Skohe un kontraseña nobo", "newPassword": "Kontraseña nobo", "confirmPassword": "Konfirmá kontraseña",
+    "updatePassword": "Kambia kontraseña", "passwordUpdated": "Kontraseña kambiá.", "passwordsDontMatch": "E kontraseñanan no ta meskos.",
+    "passwordRule": "Mínimo 10 karakter.", "invalidCredentials": "E-mail òf kontraseña no ta korekto.",
+    "mfaTitle": "Verifikashon den dos paso", "mfaSubtitle": "Pone e kódigo di 6 sifra di bo app di autentikashon.",
+    "code": "Kódigo", "verify": "Verifiká", "invalidCode": "E kódigo no ta bálido. Purba atrobe.", "linkInvalid": "E link aki no ta bálido òf a vense. Pidi un nobo."
+  },
+  "setup": {
+    "title": "Konfigurá bo organisashon", "subtitle": "Bo ta e promé usuario, pues bo ta bira Super Atministradó.",
+    "orgName": "Nòmber di organisashon", "orgSlug": "Nòmber kòrtiku pa link", "slugHint": "Lèter chikí, number i strepi.",
+    "create": "Traha organisashon", "noAccessTitle": "Ainda no tin akseso",
+    "noAccess": "Bo kuenta no ta parti di un organisashon ainda. Pidi un atministradó pa invitá {email}, despues drenta atrobe."
+  },
+  "dashboard": {
+    "title": "Dashboard", "campaign": "Kampaña", "quickRegistration": "Registrashon lihé", "createCampaign": "Traha kampaña",
+    "noCampaigns": "Ainda no tin kampaña", "noCampaignsHint": "Traha bo promé kampaña di lot pa mira e sifranan di benta aki.",
+    "kpi": {
+      "total": "Total di lot", "available": "Disponibel", "reserved": "Reservá", "registered": "Registrá", "paid": "Pagá",
+      "unpaid": "No pagá", "customers": "Kliente", "potential": "Entrada potensial", "actual": "Entrada risibí",
+      "outstanding": "Ta keda debe", "salesPct": "Benta"
+    },
+    "progress": "Progreso di benta", "progressDetail": "{taken} di {sellable} number tumá · {paid}% pagá",
+    "dailyRegistrations": "Registrashon pa dia (30 dia)", "revenue": "Entrada risibí (30 dia)",
+    "paymentStatus": "Status di pago", "recentRegistrations": "Registrashon resien", "recentPayments": "Pago resien",
+    "expiring": "Reservashon ku ta vense den 24 ora", "nothingYet": "Ainda nada.",
+    "reference": "Referensia", "customer": "Kliente", "numbers": "Number", "amount": "Suma", "status": "Status",
+    "date": "Fecha", "expires": "Ta vense", "registrations": "Registrashon", "tickets": "Lot"
+  },
+  "paymentStatus": { "pending": "Pendiente", "partially_paid": "Pagá parsialmente", "paid": "Pagá", "cancelled": "Kanselá", "refunded": "Devolvé" },
+  "campaignStatus": { "draft": "Konsepto", "active": "Aktivo", "paused": "Pousá", "sold_out": "Bendé kompletamente", "closed": "Será", "completed": "Kompletá", "cancelled": "Kanselá" },
+  "users": {
+    "title": "Usuario", "subtitle": "Invitá personal i skohe kiko nan por hasi.", "invite": "Invitá usuario", "email": "E-mail",
+    "role": "Ròl", "inviteHint": "Si e persona tin kuenta kaba, e ta wòrdu agregá mesora. Sino, e ta drenta ora e registrá ku e e-mail aki.",
+    "added": "{email} a wòrdu agregá.", "invited": "Invitashon wardá pa {email}.", "emailSent": "Un e-mail di invitashon a wòrdu mandá.",
+    "members": "Miembronan di tim", "pending": "Invitashon pendiente", "name": "Nòmber", "status": "Status", "actions": "Akshon",
+    "deactivate": "Desaktivá", "activate": "Aktivá", "revoke": "Retirá", "you": "abo", "mfa": "2 paso",
+    "deactivateConfirm": "E persona aki ta pèrdè akseso mesora. Bo por aktivá nan atrobe despues.",
+    "revokeConfirm": "E invitashon lo wòrdu kitá.", "roleHelp": {
+      "admin": "Ta maneha kampaña, kliente, plantia, pago, resultado i konfigurashon.",
+      "sales_agent": "Ta registrá kliente, reservá number i registrá pago te na e suma ku ta debe.",
+      "viewer": "Por lesa dashboard i rapòrt so."
+    }
+  },
+  "settings": {
+    "title": "Konfigurashon", "organization": "Organisashon", "orgName": "Nòmber di organisashon", "contactPhone": "Telefòn di kontakto",
+    "whatsapp": "Number di WhatsApp", "email": "E-mail di kontakto", "address": "Adrès", "defaultLanguage": "Idioma standard",
+    "reservations": "Reservashon i privasidat", "reservationDefault": "Tempu standard di reservashon",
+    "retention": "Warda datos di kliente (luna despues ku kampaña terminá)", "maskPhone": "Skonde number di telefòn riba lot",
+    "requireMfa": "Eksigí verifikashon den dos paso pa atministradó", "paymentMethods": "Manera di pago",
+    "methodName": "Nòmber", "methodKind": "Tipo", "addMethod": "Agregá manera di pago", "kind": { "cash": "Kèsh", "bank_transfer": "Transferensia di banko", "other": "Otro" },
+    "instructions": "Instrukshon pa kliente", "durations": { "15": "15 minüt", "30": "30 minüt", "60": "1 ora", "1440": "24 ora", "2880": "48 ora" },
+    "adminOnly": "Atministradó so por kambia konfigurashon."
+  },
+  "account": {
+    "title": "Mi kuenta", "profile": "Perfil", "phone": "Telefòn", "language": "Idioma", "security": "Siguridat",
+    "changePassword": "Kambia kontraseña", "mfa": "Verifikashon den dos paso", "mfaOn": "Aktivo", "mfaOff": "Inaktivo",
+    "mfaEnable": "Aktivá verifikashon den dos paso", "mfaScan": "Skan e kódigo QR aki ku un app di autentikashon (Google Authenticator, Microsoft Authenticator, 1Password), despues pone e kódigo di 6 sifra.",
+    "mfaSecret": "Òf pone e yabi aki manualmente", "mfaEnabled": "Verifikashon den dos paso ta aktivo.", "mfaDisable": "Desaktivá",
+    "mfaDisabled": "Verifikashon den dos paso ta inaktivo.", "mfaRequired": "Bo organisashon ta eksigí verifikashon den dos paso pa atministradó. Aktivé pa sigui.",
+    "mfaDisableConfirm": "Lo bo mester bo kontraseña so pa drenta."
+  },
+  "errors": {
+    "generic": "Algu a bai robes. Purba atrobe.", "FORBIDDEN": "Bo no tin pèrmit pa hasi esei.",
+    "INVALID_EMAIL": "Pone un direkshon di e-mail bálido.", "CANNOT_DEMOTE_SELF": "Bo no por kita bo mes akseso di atministradó.",
+    "slugTaken": "E nòmber kòrtiku ei ta den uso kaba.", "invalid": "Wak e kamponan marká."
+  }
+}
