@@ -70,6 +70,63 @@ begin
   perform public.block_numbers(v_c2, array[13], 'unlucky');
   s := public.campaign_stats(v_c2);
   insert into t_results values ('block number', (s->>'blocked')::int = 1 and (s->>'available')::int = 96, s->>'available');
+
+  -- Phase 2
+  declare v_c3 uuid; v_st text; v_pick int[]; v_cnt bigint;
+  begin
+    insert into public.campaigns (organization_id, name, slug, prize_name, ticket_price, digits, range_start, range_end, status, permit_confirmed_at)
+    values (v_org, 'Sneaky', 'sneaky', 'X', 1, 3, 0, 999, 'active', now()) returning id, status into v_c3, v_st;
+    insert into t_results values ('insert forced to draft', v_st = 'draft', v_st);
+    begin
+      perform public.set_campaign_status(v_c2, 'completed');
+      insert into t_results values ('invalid status change blocked', false, 'no error');
+    exception when others then
+      insert into t_results values ('invalid status change blocked', sqlerrm = 'INVALID_STATUS_CHANGE', sqlerrm);
+    end;
+    begin
+      update public.campaigns set digits = 3 where id = v_c2;
+      insert into t_results values ('digits locked', false, 'no error');
+    exception when others then
+      insert into t_results values ('digits locked', sqlerrm = 'NUMBERS_LOCKED', sqlerrm);
+    end;
+    begin
+      update public.campaigns set range_end = 50 where id = v_c2;
+      insert into t_results values ('range cannot drop tickets', false, 'no error');
+    exception when others then
+      insert into t_results values ('range cannot drop tickets', sqlerrm = 'RANGE_EXCLUDES_TICKETS', sqlerrm);
+    end;
+    begin
+      delete from public.campaigns where id = v_c2;
+      insert into t_results values ('delete with registrations blocked', false, 'no error');
+    exception when others then
+      insert into t_results values ('delete with registrations blocked', sqlerrm = 'CAMPAIGN_HAS_REGISTRATIONS', sqlerrm);
+    end;
+    delete from public.campaigns where id = v_c3;
+    insert into t_results select 'empty draft deletable', count(*) = 0, count(*)::text from public.campaigns where id = v_c3;
+
+    r := public.register_tickets(v_c2, array[20], '{"full_name":"Held","phone_e164":"+59995222222"}', 'staff', null, null, false, null, null, 60);
+    insert into t_results select 'staff reservation', bool_and(t.status = 'reserved') and r->>'expires_at' is not null,
+      string_agg(t.status::text, ',') from public.tickets t where t.registration_id = (r->>'registration_id')::uuid;
+
+    r := public.register_tickets(v_c2, array[21], '{"full_name":"Paid Now","phone_e164":"+59995333333"}', 'staff', null, null, false, '{"amount":5}');
+    insert into t_results values ('register with payment', r->>'payment_status' = 'paid', r->>'payment_status');
+
+    v_pick := public.lucky_pick(v_c2, 5);
+    insert into t_results select 'lucky pick free numbers', cardinality(v_pick) = 5 and not exists (
+      select 1 from public.tickets t where t.campaign_id = v_c2 and t.number = any (v_pick)
+        and t.status in ('reserved', 'registered', 'paid', 'blocked')), array_to_string(v_pick, ',');
+    v_pick := public.lucky_pick(v_c7, 3);
+    insert into t_results values ('lucky pick 7-digit', cardinality(v_pick) = 3, array_to_string(v_pick, ','));
+
+    select count(*) into v_cnt from public.search_customers(v_org, '07');
+    insert into t_results values ('search by ticket number', v_cnt = 1, v_cnt::text);
+    select count(*) into v_cnt from public.search_customers(v_org, 'ana');
+    insert into t_results values ('search by name', v_cnt = 1, v_cnt::text);
+    select count(*) into v_cnt from public.search_customers(v_org, null, v_c7);
+    insert into t_results values ('filter by campaign', v_cnt = 1, v_cnt::text);
+    select count(*) into v_cnt from public.search_customers(v_org, null, null, 'paid');
+    insert into t_results values ('filter by payment status', v_cnt = 2, v_cnt::text);
+  end;
 end $$;
 
 -- Public registration as the server (service role) with a reservation, then force expiry

@@ -16,10 +16,10 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { key: "dashboard", href: "/dashboard", icon: LayoutDashboard, phase: null },
-  { key: "campaigns", href: "/campaigns", icon: Ticket, phase: 2 },
-  { key: "numbers", href: "/numbers", icon: Grid3x3, phase: 2 },
-  { key: "register", href: "/register", icon: UserPlus, phase: 2, roles: ["admin", "sales_agent"] },
-  { key: "customers", href: "/customers", icon: Contact, phase: 2 },
+  { key: "campaigns", href: "/campaigns", icon: Ticket, phase: null },
+  { key: "numbers", href: "/numbers", icon: Grid3x3, phase: null },
+  { key: "register", href: "/register", icon: UserPlus, phase: null, roles: ["admin", "sales_agent"] },
+  { key: "customers", href: "/customers", icon: Contact, phase: null },
   { key: "payments", href: "/payments", icon: CreditCard, phase: 6 },
   { key: "designer", href: "/designer", icon: Palette, phase: 4, roles: ["admin"] },
   { key: "messages", href: "/messages", icon: MessageCircle, phase: 5, roles: ["admin", "sales_agent"] },

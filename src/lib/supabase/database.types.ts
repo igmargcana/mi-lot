@@ -1250,6 +1250,10 @@ export type Database = {
       }
       is_service_call: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      lucky_pick: {
+        Args: { p_campaign: string; p_count?: number; p_exclude?: number[] }
+        Returns: number[]
+      }
       new_verify_token: { Args: Record<PropertyKey, never>; Returns: string }
       org_from_path: { Args: { p_name: string }; Returns: string }
       recompute_registration: {
@@ -1279,6 +1283,7 @@ export type Database = {
           p_numbers: number[]
           p_payment?: Json
           p_payment_method?: string
+          p_reserve_minutes?: number
           p_source: Database["public"]["Enums"]["registration_source"]
           p_terms_accepted?: boolean
         }
@@ -1292,7 +1297,33 @@ export type Database = {
         Args: { p_approve: boolean; p_payment: string }
         Returns: Database["public"]["Enums"]["payment_status"]
       }
-      setup_open: { Args: never; Returns: boolean }
+      search_customers: {
+        Args: {
+          p_campaign?: string
+          p_from?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_payment_status?: Database["public"]["Enums"]["payment_status"]
+          p_query?: string
+          p_to?: string
+        }
+        Returns: {
+          amount_due: number
+          amount_paid: number
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          last_registration_at: string
+          locale: string
+          phone_e164: string
+          registrations: number
+          tickets: number
+          total_count: number
+          whatsapp_consent_at: string
+        }[]
+      }
       set_campaign_status: {
         Args: {
           p_campaign: string
@@ -1301,6 +1332,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      setup_open: { Args: Record<PropertyKey, never>; Returns: boolean }
       sha256_hex: { Args: { p_text: string }; Returns: string }
       unblock_numbers: {
         Args: { p_campaign: string; p_numbers: number[] }
