@@ -14,7 +14,7 @@ export async function generateMetadata() {
 export default async function SettingsPage() {
   const session = await requireStaff(["admin"]);
   const t = await getTranslations();
-  const locale = (await getLocale()) as "pap" | "nl" | "en";
+  const locale = (await getLocale()) as "pap" | "es";
   const supabase = await createClient();
 
   const [{ data: org }, { data: settings }, { data: methods }] = await Promise.all([

@@ -3,7 +3,7 @@
 Mobile-first web app for creating, selling, registering and verifying digital raffle tickets.
 Built with Next.js 16, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Storage, Realtime, pg_cron) and Vercel.
 
-Languages: Papiamentu (default), Dutch, English · Currency: XCG · Time zone: America/Curacao.
+Languages: Papiamentu (default), Spanish · Currency: XCG · Time zone: America/Curacao.
 
 > Status: **Phase 3 – Public registration link** (Phases 1–2 merged). See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for what is done and what comes next.
 

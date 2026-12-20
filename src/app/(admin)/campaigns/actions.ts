@@ -10,7 +10,7 @@ import { toE164 } from "@/lib/phone";
 
 const text = (max: number) => z.string().trim().max(max).transform((v) => (v === "" ? null : v));
 const localized = (max: number) =>
-  z.object({ pap: z.string().trim().max(max), nl: z.string().trim().max(max), en: z.string().trim().max(max) })
+  z.object({ pap: z.string().trim().max(max), es: z.string().trim().max(max) })
     .transform((v) => Object.fromEntries(Object.entries(v).filter(([, s]) => s !== "")));
 
 /** "2026-12-24T18:00" typed in Curaçao time (UTC-4, no daylight saving) -> ISO timestamp. */
@@ -77,8 +77,7 @@ const campaignSchema = z
 function readForm(form: FormData) {
   const loc = (key: string) => ({
     pap: String(form.get(`${key}_pap`) ?? ""),
-    nl: String(form.get(`${key}_nl`) ?? ""),
-    en: String(form.get(`${key}_en`) ?? ""),
+    es: String(form.get(`${key}_es`) ?? ""),
   });
   const s = (k: string) => String(form.get(k) ?? "");
   const minutes = s("reservation_minutes") === "custom" ? s("reservation_custom") : s("reservation_minutes");

@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { locales } from "@/i18n/config";
 import type { FormState } from "@/components/ui/form-message";
 import { requireStaff } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -19,7 +20,7 @@ export async function saveOrganization(_: FormState, form: FormData): Promise<Fo
       whatsapp_number: optionalText(40),
       email: z.union([z.literal(""), z.string().trim().email()]).transform((v) => v || null),
       address: optionalText(300),
-      default_locale: z.enum(["pap", "nl", "en"]),
+      default_locale: z.enum(locales),
     })
     .safeParse(Object.fromEntries(form));
   if (!parsed.success) return { ok: false, message: t("errors.invalid") };
@@ -62,8 +63,7 @@ export async function addPaymentMethod(_: FormState, form: FormData): Promise<Fo
     .object({
       kind: z.enum(["cash", "bank_transfer", "other"]),
       name_pap: z.string().trim().min(1).max(80),
-      name_nl: z.string().trim().max(80),
-      name_en: z.string().trim().max(80),
+      name_es: z.string().trim().max(80),
       instructions: z.string().trim().max(1000),
     })
     .safeParse(Object.fromEntries(form));
@@ -77,8 +77,8 @@ export async function addPaymentMethod(_: FormState, form: FormData): Promise<Fo
   const { error } = await supabase.from("payment_methods").insert({
     organization_id: session.org.id,
     kind: d.kind,
-    name: { pap: d.name_pap, nl: d.name_nl || d.name_pap, en: d.name_en || d.name_pap },
-    instructions: d.instructions ? { pap: d.instructions, nl: d.instructions, en: d.instructions } : {},
+    name: { pap: d.name_pap, es: d.name_es || d.name_pap },
+    instructions: d.instructions ? { pap: d.instructions, es: d.instructions } : {},
     sort_order: (count ?? 0) + 1,
   });
   if (error) return { ok: false, message: t("errors.generic") };
