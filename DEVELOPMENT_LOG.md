@@ -4,7 +4,15 @@
 
 Blueprint document: https://claude.ai/artifact/3kfYes4xyHDAayYkw7EnPP
 
-## Phase 3 – Public registration link (in review, 2026-12-20)
+## Languages: Papiamentu and Spanish only (2026-12-20)
+
+IGC asked for Papiamentu and Spanish only. Dutch and English were removed from the app (switcher, forms,
+campaign texts, payment-method names) and Spanish (`es`) was added everywhere, including WhatsApp templates.
+Migration `20261221000100_spanish.sql` allows `es` in the database and adds Spanish defaults; `nl`/`en` stay
+valid in the database so old rows keep working, and saved campaign texts fall back to Papiamentu.
+Dutch and English message files are in git history if they are ever needed again.
+
+## Phase 3 – Public registration link (merged, PR #3, live 2026-12-20)
 
 What was built:
 - Public campaign page `/r/<slug>` (no sign-in): prize, price, available count, draw and closing date, payment

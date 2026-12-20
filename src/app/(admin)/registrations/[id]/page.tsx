@@ -64,7 +64,7 @@ export default async function RegistrationPage({ params }: PageProps<"/registrat
   ]);
   const methodName = (n: unknown) => {
     const o = (n ?? {}) as Record<string, string>;
-    return o[locale] || o.pap || o.en || "—";
+    return o[locale] || o.pap || o.es || o.en || "—";
   };
   const tickets = [...r.tickets].sort((a, b) => a.number - b.number);
   const proofPaths = r.payments.map((p) => p.proof_path).filter((x): x is string => !!x);

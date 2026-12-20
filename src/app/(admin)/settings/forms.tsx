@@ -98,11 +98,8 @@ export function AddPaymentMethodForm() {
       <Field label={`${t("settings.methodName")} (Papiamentu)`} htmlFor="name_pap">
         <Input id="name_pap" name="name_pap" required />
       </Field>
-      <Field label={`${t("settings.methodName")} (Nederlands)`} htmlFor="name_nl">
-        <Input id="name_nl" name="name_nl" />
-      </Field>
-      <Field label={`${t("settings.methodName")} (English)`} htmlFor="name_en">
-        <Input id="name_en" name="name_en" />
+      <Field label={`${t("settings.methodName")} (Español)`} htmlFor="name_es">
+        <Input id="name_es" name="name_es" />
       </Field>
       <div className="md:col-span-4">
         <Field label={t("settings.instructions")} htmlFor="instructions">

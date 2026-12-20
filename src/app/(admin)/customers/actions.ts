@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { locales } from "@/i18n/config";
 import type { FormState } from "@/components/ui/form-message";
 import { errorKey, requireStaff } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ export async function updateCustomer(_: FormState, form: FormData): Promise<Form
       full_name: z.string().trim().min(2).max(160),
       phone: z.string(),
       email: z.union([z.literal(""), z.email()]),
-      locale: z.enum(["pap", "nl", "en"]),
+      locale: z.enum(locales),
       notes: z.string().trim().max(2000),
       whatsapp_consent: z.boolean(),
       marketing_consent: z.boolean(),

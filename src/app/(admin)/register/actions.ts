@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { locales } from "@/i18n/config";
 import { requireStaff } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { dbErrorMessage } from "@/lib/db-error";
@@ -58,7 +59,7 @@ const schema = z.object({
   phone: z.string(),
   full_name: z.string().trim().min(2).max(160),
   email: z.union([z.literal(""), z.email()]),
-  locale: z.enum(["pap", "nl", "en"]),
+  locale: z.enum(locales),
   whatsapp_consent: z.boolean(),
   payment_method_id: z.union([z.literal(""), z.uuid()]),
   amount: z.coerce.number().min(0).max(10_000_000),

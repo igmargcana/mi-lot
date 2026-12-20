@@ -25,7 +25,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
   const { id } = await params;
   const sp = await searchParams;
   const t = await getTranslations();
-  const locale = (await getLocale()) as "pap" | "nl" | "en";
+  const locale = (await getLocale()) as "pap" | "es";
   const supabase = await createClient();
 
   const [{ data: c }, { data: statsData }, { count: regCount }] = await Promise.all([
@@ -41,7 +41,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
   const img = publicAssetUrl(c.prize_image_path);
   const pick = (v: unknown) => {
     const o = (v ?? {}) as Record<string, string>;
-    return o[locale] || o.pap || o.nl || o.en || null;
+    return o[locale] || o.pap || o.es || o.nl || o.en || null;
   };
 
   const info: [string, React.ReactNode][] = [

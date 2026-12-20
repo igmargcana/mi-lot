@@ -15,7 +15,7 @@ export function formatNumber(value: number | string | null | undefined): string 
 
 /** Intl does not know Papiamentu; Dutch date conventions are the closest match. */
 function intlLocale(locale: string) {
-  return locale === "pap" ? "nl-CW" : locale === "nl" ? "nl-NL" : "en-US";
+  return locale === "pap" ? "nl-CW" : locale === "es" ? "es-419" : locale === "nl" ? "nl-NL" : "en-US";
 }
 
 export function formatDateTime(iso: string | null | undefined, locale: string): string {

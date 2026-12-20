@@ -99,5 +99,5 @@ export async function verifyTurnstile(token: string | null) {
 
 export function localized(value: unknown, locale: string): string | null {
   const o = (value ?? {}) as Record<string, string>;
-  return o[locale] || o.pap || o.nl || o.en || null;
+  return o[locale] || o.pap || o.es || o.nl || o.en || null;
 }
