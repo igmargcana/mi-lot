@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { formatPhone, whatsappLink } from "@/lib/phone";
 import { localized, sha256Hex } from "@/lib/public";
+import { campaignText } from "@/lib/campaign-text";
 import { siteUrl } from "@/lib/site-url";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,7 +47,7 @@ export default async function DonePage({ params, searchParams }: PageProps<"/r/[
     .select(
       `id, reference_code, amount_due, amount_paid, payment_status, created_at, submitted_by,
        method:payment_methods(name, instructions),
-       campaign:campaigns(slug, name, prize_name, payment_instructions, allow_proof_upload, whatsapp_number, contact_phone,
+       campaign:campaigns(slug, name, prize_name, translations, payment_instructions, allow_proof_upload, whatsapp_number, contact_phone,
          organization:organizations(name, whatsapp_number, contact_phone)),
        customer:customers(full_name),
        tickets(number, number_label, status),
@@ -76,7 +77,7 @@ export default async function DonePage({ params, searchParams }: PageProps<"/r/[
         <CheckCircle2 className="mx-auto size-12 text-emerald-600" aria-hidden />
         <h1 className="mt-2 text-2xl font-bold">{closed ? t("public.doneClosed") : t("public.doneTitle")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {c.name} · {c.prize_name}
+          {c.name} · {campaignText(c, "prize_name", locale)}
         </p>
         <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">{t("public.reference")}</p>
         <p className="font-mono text-2xl font-semibold">{r.reference_code}</p>

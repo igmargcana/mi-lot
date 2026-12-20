@@ -137,6 +137,7 @@ export type Database = {
           terms: NonNullable<Json>
           ticket_mode: Database["public"]["Enums"]["ticket_mode"]
           ticket_price: number
+          translations: Json
           updated_at: string
           whatsapp_number: string | null
         }
@@ -175,6 +176,7 @@ export type Database = {
           terms?: NonNullable<Json>
           ticket_mode?: Database["public"]["Enums"]["ticket_mode"]
           ticket_price: number
+          translations?: Json
           updated_at?: string
           whatsapp_number?: string | null
         }
@@ -212,6 +214,7 @@ export type Database = {
           terms?: NonNullable<Json>
           ticket_mode?: Database["public"]["Enums"]["ticket_mode"]
           ticket_price?: number
+          translations?: Json
           updated_at?: string
           whatsapp_number?: string | null
         }
