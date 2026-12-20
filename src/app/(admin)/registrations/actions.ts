@@ -71,3 +71,19 @@ export async function extendReservationAction(id: string, hours: number): Promis
   refresh(id);
   return { ok: true, message: t("registrations.extended") };
 }
+
+export async function reviewPaymentAction(paymentId: string, registrationId: string, approve: boolean): Promise<FormState> {
+  await requireStaff(["admin"]);
+  const t = await getTranslations();
+  if (!z.uuid().safeParse(paymentId).success) return { ok: false, message: t("errors.invalid") };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("review_payment", { p_payment: paymentId, p_approve: approve });
+  if (error) return { ok: false, message: dbErrorMessage(t, error) };
+  refresh(registrationId);
+  return {
+    ok: true,
+    message: approve
+      ? t("registrations.proofApproved", { status: t(`paymentStatus.${data ?? "pending"}`) })
+      : t("registrations.proofRejected"),
+  };
+}

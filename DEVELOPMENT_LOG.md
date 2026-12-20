@@ -4,7 +4,32 @@
 
 Blueprint document: https://claude.ai/artifact/3kfYes4xyHDAayYkw7EnPP
 
-## Phase 2 – Raffle management (in review, 2026-12-20)
+## Phase 3 – Public registration link (in review, 2026-12-20)
+
+What was built:
+- Public campaign page `/r/<slug>` (no sign-in): prize, price, available count, draw and closing date, payment
+  instructions, terms, eligibility and privacy. Shows a clear notice when registration is not open yet, closed or sold out.
+- Public number picker: pages of 100 numbers, jump to a number, lucky pick, live updates through Supabase Realtime
+  Broadcast (`campaign-numbers:<campaign id>`, only number + free/reserved/taken; no customer data).
+- Public registration form: name, WhatsApp phone, optional email, payment method, consent checkboxes,
+  "I am registering for someone else" (participant + submitter name/phone, stored in `registrations.submitted_by`).
+  Uses the same atomic `register_tickets()` RPC (source `public`), so double sales stay impossible.
+- Confirmation page `/r/<slug>/done/<reference>?k=<token>`: reference, numbers, amounts, reservation expiry, payment
+  instructions, WhatsApp link to the organizer, share/copy campaign link, optional payment-proof upload.
+  The token is random; only its SHA-256 hash is stored (`registrations.access_token_hash`). Page is noindex/no-referrer.
+- Payment proofs go to the private `payment-proofs` bucket and are recorded as `pending_review`; they never count as
+  paid until an admin approves them. Admins approve/reject on the registration page and can open the proof (10-minute signed URL).
+- Campaign tab "Public link": URL, copy link, copy ready-made message, WhatsApp share, QR code (SVG) and PNG download.
+- `?lang=pap|nl|en` on any URL sets the language cookie.
+
+Abuse protection: honeypot field, optional Cloudflare Turnstile, DB rate limit of 8 public registrations per
+15 minutes per keyed IP hash (trigger `registrations_rate_limit`, error `RATE_LIMITED`). The raw IP is never stored.
+
+Database: migration `20261220000900_public.sql` (applied to dev).
+
+Needs: `SUPABASE_SECRET_KEY` in Vercel (server only). Without it the public page shows "not switched on yet".
+
+## Phase 2 – Raffle management (merged, PR #2, 2026-12-20)
 
 ### Completed
 

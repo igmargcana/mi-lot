@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { StatusControls } from "./status-controls";
+import { CampaignTabs } from "./tabs";
 
 type Stats = {
   total: number; available: number; reserved: number; registered: number; paid: number; unpaid: number; blocked: number;
@@ -42,14 +43,6 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
     const o = (v ?? {}) as Record<string, string>;
     return o[locale] || o.pap || o.nl || o.en || null;
   };
-
-  const tabs = [
-    { key: "overview", phase: null },
-    { key: "settings", phase: null },
-    { key: "publicLink", phase: 3 },
-    { key: "template", phase: 4 },
-    { key: "results", phase: 6 },
-  ];
 
   const info: [string, React.ReactNode][] = [
     [t("campaigns.fields.price"), formatMoney(c.ticket_price)],
@@ -95,31 +88,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
         </div>
       </div>
 
-      <nav aria-label={t("campaigns.tabsLabel")} className="flex gap-1 overflow-x-auto border-b">
-        {tabs.map((tab) => {
-          const label = t(`campaigns.tabs.${tab.key}`);
-          if (tab.phase) {
-            return (
-              <span key={tab.key} aria-disabled="true" title={t("common.comingIn", { phase: tab.phase })} className="flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm text-muted-foreground/60">
-                {label}
-                <span className="rounded bg-muted px-1 text-[10px] font-medium">F{tab.phase}</span>
-              </span>
-            );
-          }
-          if (tab.key === "settings") {
-            return isAdmin ? (
-              <Link key={tab.key} href={`/campaigns/${c.id}/edit`} className="shrink-0 px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
-                {label}
-              </Link>
-            ) : null;
-          }
-          return (
-            <span key={tab.key} aria-current="page" className="shrink-0 border-b-2 border-gold px-3 py-2 text-sm font-medium">
-              {label}
-            </span>
-          );
-        })}
-      </nav>
+      <CampaignTabs campaignId={c.id} active="overview" isAdmin={isAdmin} />
 
       {isAdmin ? (
         <Card>

@@ -267,7 +267,9 @@
     "RESERVATION_CLOSED": "Deze reservering kan niet meer gewijzigd worden.",
     "REGISTRATION_NOT_FOUND": "Registratie niet gevonden.",
     "numbersTakenList": "Al bezet: {numbers}",
-    "tooManyNumbersMax": "Maximaal {max} nummers per registratie."
+    "tooManyNumbersMax": "Maximaal {max} nummers per registratie.",
+    "RATE_LIMITED": "Te veel registraties vanaf dit apparaat. Wacht 15 minuten en probeer het opnieuw.",
+    "NOT_PENDING_REVIEW": "Deze betaling is al beoordeeld."
   },
   "campaigns": {
     "subtitle": "Maak loterijen aan, stel de nummers in en open of sluit de verkoop.",
@@ -373,6 +375,24 @@
       "dateOrder": "De data moeten op elkaar volgen: opent, sluit, dan de trekking.",
       "slug": "Gebruik kleine letters, cijfers en streepjes (2–80 tekens).",
       "deleteDraftOnly": "Alleen concepten zonder registraties kunnen verwijderd worden."
+    },
+    "link": {
+      "title": "Registratielink",
+      "help": "Stuur deze link naar iedereen. Mensen kiezen zelf hun nummers en registreren zichzelf of iemand anders. De registratie verschijnt hier meteen.",
+      "open": "Open de openbare pagina",
+      "messagePreview": "Bericht",
+      "qrTitle": "QR-code",
+      "qrAlt": "QR-code voor {name}",
+      "qrHelp": "Print of post hem. Scannen opent de registratiepagina.",
+      "copyMessage": "Bericht kopiëren",
+      "messageCopied": "Bericht gekopieerd.",
+      "whatsapp": "Delen via WhatsApp",
+      "downloadQr": "QR downloaden",
+      "shareIntro": "Doe mee met {name}!",
+      "sharePrice": "Prijs per nummer: {price}",
+      "shareCloses": "Registreer vóór {date}.",
+      "notActive": "De campagne is niet actief: bezoekers zien de pagina maar kunnen niet registreren. Activeer hem op het tabblad Overzicht.",
+      "draftHidden": "Deze campagne is nog een concept. De link werkt pas nadat je hem activeert op het tabblad Overzicht."
     }
   },
   "numbers": {
@@ -510,7 +530,13 @@
     "review": {
       "pending_review": "Wacht op controle",
       "rejected": "Afgewezen"
-    }
+    },
+    "submittedBy": "Geregistreerd door",
+    "viewProof": "Bewijs bekijken",
+    "approve": "Goedkeuren",
+    "reject": "Afwijzen",
+    "proofApproved": "Bewijs goedgekeurd. Status: {status}.",
+    "proofRejected": "Bewijs afgewezen."
   },
   "customers": {
     "subtitle": "Iedereen die zich registreerde, met nummers en betalingen.",
@@ -539,5 +565,71 @@
       "paid": "Betaald",
       "outstanding": "Openstaand"
     }
+  },
+  "public": {
+    "notConfigured": "Online registratie is nog niet ingeschakeld. Neem contact op met de organisator.",
+    "price": "Prijs per nummer",
+    "available": "Nummers beschikbaar",
+    "draw": "Trekking",
+    "closesOn": "Registratie sluit {date}",
+    "notYetOpen": "Registratie opent {date}.",
+    "window": {
+      "closed": "De registratie voor deze campagne is gesloten.",
+      "sold_out": "Alle nummers zijn vergeven. Bedankt!"
+    },
+    "questions": "Vragen?",
+    "pickTitle": "Kies je nummers",
+    "pickHint": "Tik op vrije nummers ({range}). Je kunt er maximaal {max} kiezen.",
+    "find": "Zoeken",
+    "luckyNumber": "Je geluksnummer: {number}",
+    "state": {
+      "free": "Vrij",
+      "yours": "Jouw keuze",
+      "reserved": "Gereserveerd",
+      "taken": "Bezet"
+    },
+    "formTitle": "Je gegevens",
+    "noneSelected": "Nog geen nummers gekozen.",
+    "someTaken": "Een paar nummers zijn net door iemand anders genomen en zijn verwijderd. Controleer je keuze.",
+    "forOther": "Ik registreer voor iemand anders",
+    "participantName": "Volledige naam deelnemer",
+    "participantPhone": "Telefoon deelnemer (WhatsApp)",
+    "yourName": "Jouw naam",
+    "yourPhone": "Jouw telefoon",
+    "acceptTerms": "Ik ga akkoord met de voorwaarden.",
+    "acceptRules": "Ik ga akkoord met de regels van deze campagne.",
+    "acceptPrivacy": "Ik heb de privacyverklaring gelezen.",
+    "acceptData": "Ik ga ermee akkoord dat mijn gegevens worden gebruikt voor deze registratie.",
+    "whatsappConsent": "Stuur mij mijn nummers en betaalherinneringen via WhatsApp.",
+    "reservationNote": "Je nummers worden {minutes} minuten vastgehouden. Betaal binnen die tijd om ze te houden.",
+    "submit": "Registreer mijn nummers",
+    "continue": "Verder",
+    "mustAccept": "Vink dit vakje aan om verder te gaan.",
+    "botCheckFailed": "De beveiligingscontrole is mislukt. Probeer het opnieuw.",
+    "submittedByNote": "Online geregistreerd door",
+    "proofRules": "Foto (JPG, PNG, WEBP) of PDF, maximaal 5 MB.",
+    "proofLimit": "Je hebt al 3 bewijzen gestuurd die op controle wachten.",
+    "proofNote": "Betaalbewijs geüpload door de klant",
+    "proofReceived": "Bedankt! Je bewijs is verstuurd. De organisator controleert het en bevestigt.",
+    "contactText": "Hallo, over mijn registratie {reference} (nummers {numbers}):",
+    "doneTitle": "Je nummers zijn geregistreerd!",
+    "doneClosed": "Deze registratie is gesloten",
+    "reference": "Referentie",
+    "yourNumbers": "Je nummers",
+    "registeredBy": "geregistreerd door {name}",
+    "reservedUntil": "Gereserveerd tot {date}. Betaal daarvoor om je nummers te houden.",
+    "proofPending": "Je betaalbewijs wacht op controle door de organisator.",
+    "mentionReference": "Vermeld je referentie {reference} bij je betaling.",
+    "proofTitle": "Al betaald? Stuur je bewijs",
+    "proofHelp": "Upload een foto of screenshot van je overboeking. Je betaling telt zodra de organisator die goedkeurt.",
+    "proofFile": "Betaalbewijs",
+    "uploading": "Versturen…",
+    "proofSubmit": "Bewijs versturen",
+    "contactOrganizer": "WhatsApp de organisator ({phone})",
+    "saveHint": "Bewaar deze pagina of zet er een bladwijzer op. Het is je bewijs van registratie en alleen wie deze link heeft kan hem openen.",
+    "registerMore": "Meer nummers registreren",
+    "linkCopied": "Link gekopieerd.",
+    "copyLink": "Link kopiëren",
+    "share": "Delen"
   }
 }
