@@ -5,7 +5,7 @@ Built with Next.js 16, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Stora
 
 Languages: Papiamentu (default), Dutch, English · Currency: XCG · Time zone: America/Curacao.
 
-> Status: **Phase 1 – Foundation**. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for what is done and what comes next.
+> Status: **Phase 3 – Public registration link** (Phases 1–2 merged). See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for what is done and what comes next.
 
 ## Requirements
 
@@ -56,7 +56,8 @@ Email links (sign-up confirmation, password reset, invitations) return to `/auth
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | browser + server | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | Publishable (anon) key; all access goes through RLS |
-| `SUPABASE_SECRET_KEY` | server only | Invitation emails now; public registration and ticket rendering later. Never expose. |
+| `SUPABASE_SECRET_KEY` | server only | Required for the public registration link `/r/<slug>`, invitation emails and later ticket rendering. Never expose. |
+| `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | server / browser | Optional Cloudflare Turnstile bot check on the public form |
 | `NEXT_PUBLIC_SITE_URL` | server | Base URL used in auth emails (optional) |
 
 Secrets are never committed: `.env*` is git-ignored except `.env.example`.

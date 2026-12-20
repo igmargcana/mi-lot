@@ -267,7 +267,9 @@
     "RESERVATION_CLOSED": "E reservashon aki no por kambia mas.",
     "REGISTRATION_NOT_FOUND": "No a haña e registrashon.",
     "numbersTakenList": "Tumá kaba: {numbers}",
-    "tooManyNumbersMax": "Te {max} number pa registrashon."
+    "tooManyNumbersMax": "Te {max} number pa registrashon.",
+    "RATE_LIMITED": "Muchu registrashon for di e aparato aki. Por fabor warda 15 minüt i purba atrobe.",
+    "NOT_PENDING_REVIEW": "E pago aki a wòrdu revisá kaba."
   },
   "campaigns": {
     "subtitle": "Traha lotería, prepará nan numbernan i habri òf sera e benta.",
@@ -373,6 +375,24 @@
       "dateOrder": "E fechanan mester sigui otro: habri, sera, i despues e sorteo.",
       "slug": "Usa lèternan chikí, sifra i strepi (2–80 karakter).",
       "deleteDraftOnly": "Solamente konsepto sin registrashon por wòrdu kitá."
+    },
+    "link": {
+      "title": "Link di registrashon",
+      "help": "Manda e link aki na ken ku bo ke. Nan ta skohe nan numbernan i registrá nan mes òf otro hende. Nan registrashon ta aparesé aki mesora.",
+      "open": "Habri e página públiko",
+      "messagePreview": "Mensahe",
+      "qrTitle": "Kódigo QR",
+      "qrAlt": "Kódigo QR pa {name}",
+      "qrHelp": "Imprimí òf publiká e. Si bo skan e, e ta habri e página di registrashon.",
+      "copyMessage": "Kopia mensahe",
+      "messageCopied": "Mensahe kopiá.",
+      "whatsapp": "Kompartí na WhatsApp",
+      "downloadQr": "Baha QR",
+      "shareIntro": "Registrá pa {name}!",
+      "sharePrice": "Preis pa number: {price}",
+      "shareCloses": "Registrá promé ku {date}.",
+      "notActive": "E kampaña no ta aktivo, p'esei bishitante por mira e página pero no por registrá. Aktiv'é na e tab Resumen.",
+      "draftHidden": "E kampaña aki ta un konsepto ainda. E link ta funshoná te ora bo aktiv'é na e tab Resumen."
     }
   },
   "numbers": {
@@ -510,7 +530,13 @@
     "review": {
       "pending_review": "Ta warda revishon",
       "rejected": "Rechasá"
-    }
+    },
+    "submittedBy": "Registrá pa",
+    "viewProof": "Mira prueba",
+    "approve": "Aprobá",
+    "reject": "Rechasá",
+    "proofApproved": "Prueba aprobá. Status: {status}.",
+    "proofRejected": "Prueba rechasá."
   },
   "customers": {
     "subtitle": "Tur hende ku a registrá, ku nan numbernan i pagonan.",
@@ -539,5 +565,71 @@
       "paid": "Pagá",
       "outstanding": "Ta keda debe"
     }
+  },
+  "public": {
+    "notConfigured": "Registrashon online no ta aktivá ainda. Por fabor tuma kontakto ku e organisadó.",
+    "price": "Preis pa number",
+    "available": "Number disponibel",
+    "draw": "Sorteo",
+    "closesOn": "Registrashon ta sera {date}",
+    "notYetOpen": "Registrashon ta habri {date}.",
+    "window": {
+      "closed": "Registrashon pa e kampaña aki ta sirá.",
+      "sold_out": "Tur number a bai. Danki!"
+    },
+    "questions": "Pregunta?",
+    "pickTitle": "Skohe bo numbernan",
+    "pickHint": "Tok riba number liber ({range}). Bo por skohe te ku {max}.",
+    "find": "Buska",
+    "luckyNumber": "Bo number di suerte: {number}",
+    "state": {
+      "free": "Liber",
+      "yours": "Bo skohe",
+      "reserved": "Reservá",
+      "taken": "Okupá"
+    },
+    "formTitle": "Bo datonan",
+    "noneSelected": "Ainda bo no a skohe niun number.",
+    "someTaken": "Algun number a wòrdu tumá djis awor pa otro hende i nan a wòrdu kitá. Por fabor kontrolá bo skohementu.",
+    "forOther": "Mi ta registrá pa otro hende",
+    "participantName": "Nòmber kompleto di e partisipante",
+    "participantPhone": "Telefòn di e partisipante (WhatsApp)",
+    "yourName": "Bo nòmber",
+    "yourPhone": "Bo telefòn",
+    "acceptTerms": "Mi ta aseptá e términonan i kondishonnan.",
+    "acceptRules": "Mi ta aseptá e reglanan di e kampaña aki.",
+    "acceptPrivacy": "Mi a lesa e aviso di privasidat.",
+    "acceptData": "Mi ta de akuerdo pa nan usa mi datonan pa maneha e registrashon aki.",
+    "whatsappConsent": "Manda mi numbernan i rekordatorio di pago pa WhatsApp.",
+    "reservationNote": "Bo numbernan ta keda reservá pa {minutes} minüt. Paga den e tempu ei pa keda ku nan.",
+    "submit": "Registrá mi numbernan",
+    "continue": "Sigui",
+    "mustAccept": "Por fabor marka e kashi aki pa sigui.",
+    "botCheckFailed": "E kontrol di seguridat a faya. Por fabor purba atrobe.",
+    "submittedByNote": "Registrá online pa",
+    "proofRules": "Potrèt (JPG, PNG, WEBP) òf PDF, maksimo 5 MB.",
+    "proofLimit": "Bo a manda 3 prueba kaba ku ta warda revishon.",
+    "proofNote": "Prueba di pago subí pa e kliente",
+    "proofReceived": "Danki! Bo prueba a wòrdu mandá. E organisadó lo kontrol'é i konfirmá.",
+    "contactText": "Bon dia, tokante mi registrashon {reference} (number {numbers}):",
+    "doneTitle": "Bo numbernan ta registrá!",
+    "doneClosed": "E registrashon aki ta sirá",
+    "reference": "Referensia",
+    "yourNumbers": "Bo numbernan",
+    "registeredBy": "registrá pa {name}",
+    "reservedUntil": "Reservá te {date}. Paga promé ku e ora ei pa keda ku bo numbernan.",
+    "proofPending": "Bo prueba di pago ta warda revishon di e organisadó.",
+    "mentionReference": "Por fabor menshoná bo referensia {reference} ora bo paga.",
+    "proofTitle": "Bo a paga kaba? Manda bo prueba",
+    "proofHelp": "Subi un potrèt òf screenshot di bo transferensia. Bo pago ta konta ora e organisadó aprob'é.",
+    "proofFile": "Prueba di pago",
+    "uploading": "Ta mandando…",
+    "proofSubmit": "Manda prueba",
+    "contactOrganizer": "WhatsApp e organisadó ({phone})",
+    "saveHint": "Warda òf marka e página aki. E ta bo prueba di registrashon i ta solamente hende ku e link aki por habri'é.",
+    "registerMore": "Registrá mas number",
+    "linkCopied": "Link kopiá.",
+    "copyLink": "Kopia link",
+    "share": "Kompartí"
   }
 }

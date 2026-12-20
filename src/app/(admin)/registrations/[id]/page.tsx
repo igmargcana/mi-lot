@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { PaymentForm, RegistrationActions, WhatsAppButtons } from "./client";
+import { PaymentForm, ProofReview, RegistrationActions, WhatsAppButtons } from "./client";
 
 const TICKET_CLASSES: Record<string, string> = {
   reserved: "bg-yellow-300 text-yellow-950",
@@ -38,12 +38,12 @@ export default async function RegistrationPage({ params }: PageProps<"/registrat
   const { data: r } = await supabase
     .from("registrations")
     .select(
-      `id, reference_code, source, amount_due, amount_paid, payment_status, notes, created_at, locale, payment_method_id,
+      `id, reference_code, source, amount_due, amount_paid, payment_status, notes, created_at, locale, payment_method_id, submitted_by,
        campaign:campaigns(id, name, status, range_start),
        customer:customers(id, full_name, phone_e164, email, locale),
        creator:profiles!registrations_created_by_fkey(full_name, email),
        tickets(id, number, number_label, status, status_changed_at),
-       payments(id, amount, paid_at, reference, notes, status, review_state, method:payment_methods(name)),
+       payments(id, amount, paid_at, reference, notes, status, review_state, proof_path, method:payment_methods(name)),
        reservation:reservations(expires_at, state, history)`,
     )
     .eq("id", id)
@@ -67,6 +67,12 @@ export default async function RegistrationPage({ params }: PageProps<"/registrat
     return o[locale] || o.pap || o.en || "—";
   };
   const tickets = [...r.tickets].sort((a, b) => a.number - b.number);
+  const proofPaths = r.payments.map((p) => p.proof_path).filter((x): x is string => !!x);
+  const { data: signed } = proofPaths.length
+    ? await supabase.storage.from("payment-proofs").createSignedUrls(proofPaths, 600)
+    : { data: [] as { path: string | null; signedUrl: string }[] };
+  const proofUrl = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+  const submittedBy = (r.submitted_by ?? null) as { name?: string; phone?: string } | null;
   const payments = [...r.payments].sort((a, b) => b.paid_at.localeCompare(a.paid_at));
 
   return (
@@ -134,6 +140,12 @@ export default async function RegistrationPage({ params }: PageProps<"/registrat
             <p>{formatPhone(r.customer.phone_e164)}</p>
             {r.customer.email ? <p className="text-muted-foreground">{r.customer.email}</p> : null}
             <p className="text-muted-foreground">{t("register.customerLanguage")}: {r.customer.locale.toUpperCase()}</p>
+            {submittedBy?.name ? (
+              <p className="border-t pt-2 text-muted-foreground">
+                {t("registrations.submittedBy")}: <span className="text-foreground">{submittedBy.name}</span>
+                {submittedBy.phone ? ` · ${formatPhone(submittedBy.phone)}` : ""}
+              </p>
+            ) : null}
           </CardContent>
         </Card>
       </div>
@@ -171,11 +183,21 @@ export default async function RegistrationPage({ params }: PageProps<"/registrat
                     <TD className="font-mono text-xs">{p.reference ?? "—"}</TD>
                     <TD className="text-right tabular-nums">{formatMoney(p.amount)}</TD>
                     <TD>
-                      {p.status !== "recorded"
-                        ? t(`registrations.paymentRecord.${p.status}`)
-                        : p.review_state === "pending_review" || p.review_state === "rejected"
-                          ? t(`registrations.review.${p.review_state}`)
-                          : t("registrations.paymentRecord.recorded")}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {p.status !== "recorded"
+                          ? t(`registrations.paymentRecord.${p.status}`)
+                          : p.review_state === "pending_review" || p.review_state === "rejected"
+                            ? t(`registrations.review.${p.review_state}`)
+                            : t("registrations.paymentRecord.recorded")}
+                        {p.proof_path && proofUrl.get(p.proof_path) ? (
+                          <a href={proofUrl.get(p.proof_path) ?? undefined} target="_blank" rel="noopener noreferrer" className="text-xs underline underline-offset-2">
+                            {t("registrations.viewProof")}
+                          </a>
+                        ) : null}
+                        {session.role === "admin" && p.status === "recorded" && p.review_state === "pending_review" ? (
+                          <ProofReview paymentId={p.id} registrationId={r.id} />
+                        ) : null}
+                      </div>
                     </TD>
                   </TR>
                 ))}

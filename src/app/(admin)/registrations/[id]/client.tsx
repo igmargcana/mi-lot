@@ -2,14 +2,14 @@
 import { useActionState, useState, useSyncExternalStore, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Ban, Copy, Hourglass, Loader2, MessageCircle, Share2 } from "lucide-react";
+import { Ban, Check, Copy, Hourglass, Loader2, MessageCircle, Share2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/dialog";
 import { FormMessage, type FormState } from "@/components/ui/form-message";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { cancelRegistrationAction, extendReservationAction, recordPaymentAction } from "../actions";
+import { cancelRegistrationAction, extendReservationAction, recordPaymentAction, reviewPaymentAction } from "../actions";
 
 const subscribeNoop = () => () => {};
 
@@ -168,5 +168,27 @@ export function WhatsAppButtons({ url, text }: { url: string; text: string }) {
         <Copy /> {t("register.copy")}
       </Button>
     </div>
+  );
+}
+
+/** Approve or reject a payment proof that a customer uploaded. Only approved proofs count as paid. */
+export function ProofReview({ paymentId, registrationId }: { paymentId: string; registrationId: string }) {
+  const t = useTranslations();
+  const [pending, start] = useTransition();
+  const run = (approve: boolean) =>
+    start(async () => {
+      const res = await reviewPaymentAction(paymentId, registrationId, approve);
+      if (res?.ok) toast.success(res.message);
+      else toast.error(res?.message ?? t("errors.generic"));
+    });
+  return (
+    <span className="flex gap-1">
+      <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => run(true)}>
+        {pending ? <Loader2 className="animate-spin" /> : <Check />} {t("registrations.approve")}
+      </Button>
+      <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={() => run(false)}>
+        <X /> {t("registrations.reject")}
+      </Button>
+    </span>
   );
 }

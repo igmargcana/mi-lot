@@ -843,6 +843,7 @@ export type Database = {
       }
       registrations: {
         Row: {
+          access_token_hash: string | null
           amount_due: number
           amount_paid: number
           campaign_id: string
@@ -859,11 +860,13 @@ export type Database = {
           privacy_accepted_at: string | null
           reference_code: string
           source: Database["public"]["Enums"]["registration_source"]
+          submitted_by: Json | null
           terms_accepted_at: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          access_token_hash?: string | null
           amount_due: number
           amount_paid?: number
           campaign_id: string
@@ -880,10 +883,12 @@ export type Database = {
           privacy_accepted_at?: string | null
           reference_code: string
           source: Database["public"]["Enums"]["registration_source"]
+          submitted_by?: Json | null
           terms_accepted_at?: string | null
           updated_at?: string
         }
         Update: {
+          access_token_hash?: string | null
           amount_due?: number
           amount_paid?: number
           campaign_id?: string
@@ -900,6 +905,7 @@ export type Database = {
           privacy_accepted_at?: string | null
           reference_code?: string
           source?: Database["public"]["Enums"]["registration_source"]
+          submitted_by?: Json | null
           terms_accepted_at?: string | null
           updated_at?: string
         }

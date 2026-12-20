@@ -267,7 +267,9 @@
     "RESERVATION_CLOSED": "This reservation can no longer be changed.",
     "REGISTRATION_NOT_FOUND": "Registration not found.",
     "numbersTakenList": "Already taken: {numbers}",
-    "tooManyNumbersMax": "At most {max} numbers per registration."
+    "tooManyNumbersMax": "At most {max} numbers per registration.",
+    "RATE_LIMITED": "Too many registrations from this device. Please wait 15 minutes and try again.",
+    "NOT_PENDING_REVIEW": "This payment was already reviewed."
   },
   "campaigns": {
     "subtitle": "Create raffles, set their numbers and open or close sales.",
@@ -373,6 +375,24 @@
       "dateOrder": "Dates must follow each other: opens, closes, then the draw.",
       "slug": "Use lowercase letters, numbers and dashes (2–80 characters).",
       "deleteDraftOnly": "Only drafts without registrations can be deleted."
+    },
+    "link": {
+      "title": "Registration link",
+      "help": "Send this link to anyone. They choose their numbers and register themselves, or someone else. Their registration appears here at once.",
+      "open": "Open the public page",
+      "messagePreview": "Message",
+      "qrTitle": "QR code",
+      "qrAlt": "QR code for {name}",
+      "qrHelp": "Print it or post it. Scanning opens the registration page.",
+      "copyMessage": "Copy message",
+      "messageCopied": "Message copied.",
+      "whatsapp": "Share on WhatsApp",
+      "downloadQr": "Download QR",
+      "shareIntro": "Register for {name}!",
+      "sharePrice": "Price per number: {price}",
+      "shareCloses": "Register before {date}.",
+      "notActive": "The campaign is not active, so visitors can see the page but cannot register. Activate it on the Overview tab.",
+      "draftHidden": "This campaign is still a draft. The link only works after you activate it on the Overview tab."
     }
   },
   "numbers": {
@@ -510,7 +530,13 @@
     "review": {
       "pending_review": "Waiting for review",
       "rejected": "Rejected"
-    }
+    },
+    "submittedBy": "Registered by",
+    "viewProof": "View proof",
+    "approve": "Approve",
+    "reject": "Reject",
+    "proofApproved": "Proof approved. Status: {status}.",
+    "proofRejected": "Proof rejected."
   },
   "customers": {
     "subtitle": "Everyone who registered, with their numbers and payments.",
@@ -539,5 +565,71 @@
       "paid": "Paid",
       "outstanding": "Outstanding"
     }
+  },
+  "public": {
+    "notConfigured": "Online registration is not switched on yet. Please contact the organizer.",
+    "price": "Price per number",
+    "available": "Numbers available",
+    "draw": "Draw",
+    "closesOn": "Registration closes {date}",
+    "notYetOpen": "Registration opens {date}.",
+    "window": {
+      "closed": "Registration for this campaign is closed.",
+      "sold_out": "All numbers are taken. Thank you!"
+    },
+    "questions": "Questions?",
+    "pickTitle": "Choose your numbers",
+    "pickHint": "Tap free numbers ({range}). You can choose up to {max}.",
+    "find": "Find",
+    "luckyNumber": "Your lucky number: {number}",
+    "state": {
+      "free": "Free",
+      "yours": "Your choice",
+      "reserved": "Reserved",
+      "taken": "Taken"
+    },
+    "formTitle": "Your details",
+    "noneSelected": "No numbers chosen yet.",
+    "someTaken": "Some numbers were just taken by someone else and were removed. Please check your choice.",
+    "forOther": "I am registering for someone else",
+    "participantName": "Participant's full name",
+    "participantPhone": "Participant's phone (WhatsApp)",
+    "yourName": "Your name",
+    "yourPhone": "Your phone",
+    "acceptTerms": "I accept the terms and conditions.",
+    "acceptRules": "I accept the rules of this campaign.",
+    "acceptPrivacy": "I have read the privacy notice.",
+    "acceptData": "I agree that my details are used to manage this registration.",
+    "whatsappConsent": "Send me my numbers and payment reminders on WhatsApp.",
+    "reservationNote": "Your numbers are held for {minutes} minutes. Pay within that time to keep them.",
+    "submit": "Register my numbers",
+    "continue": "Continue",
+    "mustAccept": "Please tick this box to continue.",
+    "botCheckFailed": "The security check failed. Please try again.",
+    "submittedByNote": "Registered online by",
+    "proofRules": "Photo (JPG, PNG, WEBP) or PDF, at most 5 MB.",
+    "proofLimit": "You already sent 3 proofs that are waiting for review.",
+    "proofNote": "Payment proof uploaded by the customer",
+    "proofReceived": "Thank you! Your proof was sent. The organizer will check it and confirm.",
+    "contactText": "Hello, about my registration {reference} (numbers {numbers}):",
+    "doneTitle": "Your numbers are registered!",
+    "doneClosed": "This registration is closed",
+    "reference": "Reference",
+    "yourNumbers": "Your numbers",
+    "registeredBy": "registered by {name}",
+    "reservedUntil": "Reserved until {date}. Pay before then to keep your numbers.",
+    "proofPending": "Your payment proof is waiting for the organizer's review.",
+    "mentionReference": "Please mention your reference {reference} with your payment.",
+    "proofTitle": "Already paid? Send your proof",
+    "proofHelp": "Upload a photo or screenshot of your transfer. Your payment counts once the organizer approves it.",
+    "proofFile": "Proof of payment",
+    "uploading": "Sending…",
+    "proofSubmit": "Send proof",
+    "contactOrganizer": "WhatsApp the organizer ({phone})",
+    "saveHint": "Save or bookmark this page. It is your proof of registration and only people with this link can open it.",
+    "registerMore": "Register more numbers",
+    "linkCopied": "Link copied.",
+    "copyLink": "Copy link",
+    "share": "Share"
   }
 }
