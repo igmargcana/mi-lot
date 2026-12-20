@@ -4,7 +4,57 @@
 
 Blueprint document: https://claude.ai/artifact/3kfYes4xyHDAayYkw7EnPP
 
-## Phase 1 – Foundation (in progress, 2026-12-20)
+## Phase 2 – Raffle management (in review, 2026-12-20)
+
+### Completed
+
+- Migration `0007 phase2`:
+  - Campaign guard trigger: new campaigns always start as Draft without a permit and record their creator;
+    the number length cannot change once numbers exist; the range cannot shrink past live numbers;
+    campaigns with registrations cannot be deleted.
+  - `set_campaign_status` now only allows real transitions (Draft→Active/Cancelled, Active↔Paused, →Closed,
+    Closed→Completed or reopened) and writes an audit entry.
+  - `register_tickets` gained `p_reserve_minutes` so staff can hold numbers as a timed reservation.
+  - `lucky_pick` (random free numbers; full list for small ranges, sampling for 7-digit ranges).
+  - `search_customers` (runs as the caller under RLS): name, email, phone digits or exact ticket number,
+    plus campaign, payment status and date filters, with totals per customer.
+- Migration `0008 hardening`: fixed search_path on three trigger functions; trigger functions are no longer callable through the API.
+- Campaigns: card list with status filter, sales progress and availability; 5-step wizard (Basics, Prize with photo upload,
+  Numbers, Dates and contact, Payment and terms with texts in PAP/NL/EN); edit; overview with stats, details and texts;
+  status actions with confirmation; activation requires the permit reference and an explicit confirmation;
+  delete for empty drafts. Tabs for Public link (phase 3), Template (phase 4) and Results (phase 6) are visibly disabled.
+- Ticket Numbers: pages of 100 numbers in the five colors (gray available, yellow reserved, orange registered unpaid,
+  green paid, red blocked), live updates through Supabase Realtime, jump to any number, range selector, status filters
+  that list only reserved/registered/paid/blocked numbers, multi-select toolbar (Register, Reserve, Block, Release),
+  Lucky pick, side panel per number with customer, amounts, expiry and links.
+- Quick Registration: number chips with instant availability check, Lucky pick, phone lookup that fills in an existing
+  customer (+599 default), customer language and WhatsApp consent, payment method, amount received now (full or partial),
+  reference, notes, or hold as a reservation. Result panel with a ticket summary and the organization's WhatsApp
+  message in the customer's language: Open WhatsApp (wa.me), Share, Copy.
+- Registration page: numbers with status, amounts, reservation state, payment history, record payment (amount, method,
+  date in Curaçao time, reference), extend reservation, cancel with reason (only without payments), WhatsApp message.
+- Customers: search by name, phone, email or ticket number with campaign, payment status and date filters, paginated;
+  profile with totals, registration history, editable details and consent (consent time is kept, cleared on withdrawal).
+- Dashboard buttons for Quick Registration and Create Campaign now work; the selected campaign is remembered across screens.
+
+### Pending in Phase 2
+
+- End-to-end click test on the Vercel preview with a real account (the build container cannot reach Supabase directly).
+- Re-run `supabase/tests/core_flow.sql` after migration 0008 (needs approval of the Supabase prompt).
+
+### Notes for later phases
+
+- Raw verification tokens are only returned when tickets are created. Phase 4 will issue a fresh token when it renders a
+  ticket image (the stored hash is replaced), so QR codes always match the latest image.
+- Payment void, refund and proof review screens are part of Phase 6 (Payments); the database functions already exist.
+
+### Test results
+
+- `npx tsc --noEmit`: passes. `npm run lint`: passes. `npm run build`: passes (22 routes).
+- Database smoke test with Phase 2 checks: 35 of 35 pass (before migration 0008; rolled back).
+- Signed-out smoke test on a production build: all new routes redirect to `/login?next=…`.
+
+## Phase 1 – Foundation (approved and merged 2026-12-20)
 
 ### Completed
 
@@ -38,7 +88,6 @@ Blueprint document: https://claude.ai/artifact/3kfYes4xyHDAayYkw7EnPP
 
 ### Pending in Phase 1
 
-- Run `supabase/tests/core_flow.sql` on the dev database (waiting for approval of the Supabase prompt).
 - Supabase Auth URL configuration for the Vercel preview domain (see README).
 - `SUPABASE_SECRET_KEY` in Vercel (only needed for invitation emails in Phase 1).
 
@@ -62,4 +111,4 @@ Blueprint document: https://claude.ai/artifact/3kfYes4xyHDAayYkw7EnPP
 - `npm run lint`: passes.
 - Route smoke test on a production build: `/` and `/dashboard` redirect to `/login` when signed out;
   `/login`, `/signup`, `/forgot-password`, `/manifest.webmanifest` return 200; login heading renders in pap, nl and en.
-- Database smoke test: pending (see above).
+- Database smoke test `supabase/tests/core_flow.sql`: 21 of 21 checks pass (2026-12-20), rolled back, no data left behind.

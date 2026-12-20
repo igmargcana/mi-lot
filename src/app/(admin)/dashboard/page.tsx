@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   AlertTriangle, Banknote, CheckCircle2, Clock, Hash, Hourglass, Percent, PiggyBank, Plus, Ticket, TrendingUp, UserPlus, Users, Wallet,
@@ -11,7 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Progress } from "@/components/ui/progress";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
-import { CampaignSelect } from "./campaign-select";
+import { CampaignPicker } from "@/components/campaign/campaign-picker";
+import { resolveCampaign } from "@/lib/campaigns";
 import { PaymentStatusChart, RegistrationsChart, RevenueChart } from "./charts";
 
 type Stats = {
@@ -45,24 +47,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     .eq("organization_id", session.org.id)
     .order("created_at", { ascending: false });
 
+  const current = await resolveCampaign(campaigns ?? [], sp.campaign);
   const canSell = session.role === "admin" || session.role === "sales_agent";
   const header = (
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="mr-auto text-2xl font-semibold">{t("dashboard.title")}</h1>
       {campaigns && campaigns.length > 0 ? (
-        <CampaignSelect
-          campaigns={campaigns}
-          current={typeof sp.campaign === "string" && campaigns.some((c) => c.id === sp.campaign) ? sp.campaign : campaigns[0].id}
-        />
+        <CampaignPicker campaigns={campaigns} current={current!.id} />
       ) : null}
       {canSell ? (
-        <Button variant="outline" disabled title={t("common.comingIn", { phase: 2 })}>
-          <UserPlus /> {t("dashboard.quickRegistration")}
+        <Button asChild variant="outline">
+          <Link href="/register"><UserPlus /> {t("dashboard.quickRegistration")}</Link>
         </Button>
       ) : null}
       {session.role === "admin" ? (
-        <Button variant="gold" disabled title={t("common.comingIn", { phase: 2 })}>
-          <Plus /> {t("dashboard.createCampaign")}
+        <Button asChild variant="gold">
+          <Link href="/campaigns/new"><Plus /> {t("dashboard.createCampaign")}</Link>
         </Button>
       ) : null}
     </div>
@@ -79,12 +79,19 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       <div className="space-y-6">
         {header}
         {denied}
-        <EmptyState icon={Ticket} title={t("dashboard.noCampaigns")} description={t("dashboard.noCampaignsHint")} />
+        <EmptyState
+          icon={Ticket}
+          title={t("dashboard.noCampaigns")}
+          description={t("dashboard.noCampaignsHint")}
+          action={session.role === "admin" ? (
+            <Button asChild variant="gold"><Link href="/campaigns/new"><Plus /> {t("dashboard.createCampaign")}</Link></Button>
+          ) : undefined}
+        />
       </div>
     );
   }
 
-  const campaignId = typeof sp.campaign === "string" && campaigns.some((c) => c.id === sp.campaign) ? sp.campaign : campaigns[0].id;
+  const campaignId = current!.id;
   const in24h = isoHoursFromNow(24);
 
   const [statsRes, dailyRes, recentRegs, recentPays, expiring, ...statusCounts] = await Promise.all([
@@ -208,7 +215,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                 <TBody>
                   {recentRegs.data.map((r) => (
                     <TR key={r.id}>
-                      <TD className="font-mono text-xs">{r.reference_code}</TD>
+                      <TD className="font-mono text-xs"><Link href={`/registrations/${r.id}`} className="hover:underline">{r.reference_code}</Link></TD>
                       <TD>{r.customer?.full_name}</TD>
                       <TD className="font-mono">{r.tickets.map((x) => x.number_label).join(", ")}</TD>
                       <TD className="text-right tabular-nums">{formatMoney(r.amount_due)}</TD>

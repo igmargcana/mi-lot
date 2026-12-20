@@ -79,9 +79,18 @@ export async function requireStaff(roles?: MemberRole[]) {
   return session as SessionContext & { org: NonNullable<SessionContext["org"]>; role: MemberRole };
 }
 
+/** Exception codes raised by our database functions that have their own translated message. */
+export const KNOWN_DB_ERRORS = [
+  "FORBIDDEN", "INVALID_EMAIL", "CANNOT_DEMOTE_SELF", "CAMPAIGN_NOT_FOUND", "CAMPAIGN_NOT_OPEN",
+  "REGISTRATION_WINDOW_CLOSED", "TERMS_NOT_ACCEPTED", "INVALID_NAME", "INVALID_PHONE", "NO_NUMBERS",
+  "TOO_MANY_NUMBERS", "NUMBER_OUT_OF_RANGE", "NUMBERS_TAKEN", "PERMIT_REQUIRED", "INVALID_STATUS_CHANGE",
+  "NUMBERS_LOCKED", "RANGE_EXCLUDES_TICKETS", "CAMPAIGN_HAS_REGISTRATIONS", "INVALID_RESERVATION",
+  "AMOUNT_EXCEEDS_OUTSTANDING", "INVALID_AMOUNT", "REGISTRATION_CLOSED", "HAS_PAYMENTS", "REASON_REQUIRED",
+  "EXPIRY_IN_PAST", "NO_RESERVATION", "RESERVATION_CLOSED", "REGISTRATION_NOT_FOUND",
+] as const;
+
 /** Maps a Postgres exception code raised by our functions to a translation key. */
 export function errorKey(message: string | undefined): string {
-  const known = ["FORBIDDEN", "INVALID_EMAIL", "CANNOT_DEMOTE_SELF"];
   const code = (message ?? "").trim();
-  return known.includes(code) ? `errors.${code}` : "errors.generic";
+  return (KNOWN_DB_ERRORS as readonly string[]).includes(code) ? `errors.${code}` : "errors.generic";
 }
