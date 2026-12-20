@@ -12,6 +12,10 @@ Migration `20261221000100_spanish.sql` allows `es` in the database and adds Span
 valid in the database so old rows keep working, and saved campaign texts fall back to Papiamentu.
 Dutch and English message files are in git history if they are ever needed again.
 
+Campaign description, prize name and prize description now also have an optional Spanish version
+(`campaigns.translations`, migration `20261221000200_campaign_translations.sql`); the public pages show it to
+Spanish visitors and fall back to the Papiamentu text.
+
 ## Phase 3 – Public registration link (merged, PR #3, live 2026-12-20)
 
 What was built:

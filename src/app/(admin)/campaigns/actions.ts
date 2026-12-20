@@ -64,6 +64,10 @@ const campaignSchema = z
     eligibility: localized(2000),
     privacy_notice: localized(4000),
     allow_proof_upload: z.boolean(),
+    translations: z.object({
+      es: z.object({ description: z.string().trim().max(4000), prize_name: z.string().trim().max(200), prize_description: z.string().trim().max(4000) })
+        .transform((v) => Object.fromEntries(Object.entries(v).filter(([, s]) => s !== ""))),
+    }),
   })
   .superRefine((v, ctx) => {
     if (v.range_end < v.range_start) ctx.addIssue({ code: "custom", path: ["range_end"], message: "range" });
@@ -92,6 +96,13 @@ function readForm(form: FormData) {
     payment_instructions: loc("payment_instructions"), terms: loc("terms"), eligibility: loc("eligibility"),
     privacy_notice: loc("privacy_notice"),
     allow_proof_upload: form.get("allow_proof_upload") === "on",
+    translations: {
+      es: {
+        description: s("description_es"),
+        prize_name: s("prize_name_es"),
+        prize_description: s("prize_description_es"),
+      },
+    },
   };
 }
 

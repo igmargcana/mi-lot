@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { campaignStatusVariant } from "@/lib/campaigns";
 import { formatMoney } from "@/lib/format";
 import { siteUrl } from "@/lib/site-url";
+import { campaignText } from "@/lib/campaign-text";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CampaignTabs } from "../tabs";
@@ -28,7 +29,7 @@ export default async function CampaignLinkPage({ params }: PageProps<"/campaigns
   const supabase = await createClient();
   const { data: c } = await supabase
     .from("campaigns")
-    .select("id, name, slug, status, prize_name, ticket_price, registration_closes_at")
+    .select("id, name, slug, status, prize_name, translations, ticket_price, registration_closes_at")
     .eq("id", id)
     .eq("organization_id", session.org.id)
     .maybeSingle();
@@ -45,7 +46,7 @@ export default async function CampaignLinkPage({ params }: PageProps<"/campaigns
     : null;
   const shareText = [
     t("campaigns.link.shareIntro", { name: c.name }),
-    c.prize_name,
+    campaignText(c, "prize_name", locale),
     t("campaigns.link.sharePrice", { price: formatMoney(c.ticket_price) }),
     closes ? t("campaigns.link.shareCloses", { date: closes }) : null,
     "",

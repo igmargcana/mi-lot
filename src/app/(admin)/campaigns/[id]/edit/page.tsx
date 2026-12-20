@@ -29,6 +29,7 @@ export default async function EditCampaignPage({ params }: PageProps<"/campaigns
     terms: (c.terms ?? {}) as CampaignFormValues["terms"],
     eligibility: (c.eligibility ?? {}) as CampaignFormValues["eligibility"],
     privacy_notice: (c.privacy_notice ?? {}) as CampaignFormValues["privacy_notice"],
+    translations: (c.translations ?? {}) as CampaignFormValues["translations"],
   };
 
   return (

@@ -5,6 +5,7 @@ import { formatDateTime, formatMoney, formatNumber, formatTicketNumber } from "@
 import { formatPhone } from "@/lib/phone";
 import { publicAssetUrl } from "@/lib/storage";
 import { getPublicCampaign, getPublicNumbers, localized, registrationWindow } from "@/lib/public";
+import { campaignText } from "@/lib/campaign-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { PublicRegistration } from "./public-registration";
 
@@ -13,10 +14,11 @@ export async function generateMetadata({ params }: PageProps<"/r/[slug]">) {
   const { campaign } = await getPublicCampaign(slug);
   if (!campaign) return { title: "MI LOT" };
   const img = publicAssetUrl(campaign.prize_image_path);
+  const prize = campaignText(campaign, "prize_name", await getLocale()) ?? campaign.prize_name;
   return {
     title: campaign.name,
-    description: `${campaign.prize_name} · ${formatMoney(campaign.ticket_price)}`,
-    openGraph: { title: campaign.name, description: campaign.prize_name, images: img ? [img] : undefined },
+    description: `${prize} · ${formatMoney(campaign.ticket_price)}`,
+    openGraph: { title: campaign.name, description: prize, images: img ? [img] : undefined },
   };
 }
 
@@ -54,6 +56,9 @@ export default async function PublicCampaignPage({ params }: PageProps<"/r/[slug
   if (!c) notFound();
 
   const img = publicAssetUrl(c.prize_image_path);
+  const prizeName = campaignText(c, "prize_name", locale) ?? c.prize_name;
+  const prizeDescription = campaignText(c, "prize_description", locale);
+  const description = campaignText(c, "description", locale);
   const windowState = registrationWindow(c);
   const firstPage = await getPublicNumbers(c.id, c.range_start, Math.min(c.range_end, c.range_start + 99));
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null;
@@ -65,7 +70,7 @@ export default async function PublicCampaignPage({ params }: PageProps<"/r/[slug
         <div className="relative aspect-[16/9] bg-gradient-to-br from-navy to-sidebar">
           {img ? (
             // eslint-disable-next-line @next/next/no-img-element -- organizer-uploaded image
-            <img src={img} alt={c.prize_name} className="h-full w-full object-cover" />
+            <img src={img} alt={prizeName} className="h-full w-full object-cover" />
           ) : (
             <Ticket className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 text-gold/70" aria-hidden />
           )}
@@ -73,8 +78,8 @@ export default async function PublicCampaignPage({ params }: PageProps<"/r/[slug
         <div className="space-y-3 p-5">
           <p className="text-xs font-medium uppercase tracking-widest text-gold-foreground">{c.organization?.name}</p>
           <h1 className="text-2xl font-bold leading-tight">{c.name}</h1>
-          <p className="text-lg">{c.prize_name}</p>
-          {c.prize_description ? <p className="whitespace-pre-line text-sm text-muted-foreground">{c.prize_description}</p> : null}
+          <p className="text-lg">{prizeName}</p>
+          {prizeDescription ? <p className="whitespace-pre-line text-sm text-muted-foreground">{prizeDescription}</p> : null}
           <dl className="grid grid-cols-2 gap-3 pt-2 text-sm sm:grid-cols-3">
             <div className="rounded-lg bg-muted p-3">
               <dt className="text-xs text-muted-foreground">{t("public.price")}</dt>
@@ -94,7 +99,7 @@ export default async function PublicCampaignPage({ params }: PageProps<"/r/[slug
           {c.registration_closes_at ? (
             <p className="text-sm text-muted-foreground">{t("public.closesOn", { date: formatDateTime(c.registration_closes_at, locale) })}</p>
           ) : null}
-          {c.description ? <p className="whitespace-pre-line text-sm">{c.description}</p> : null}
+          {description ? <p className="whitespace-pre-line text-sm">{description}</p> : null}
         </div>
       </section>
 

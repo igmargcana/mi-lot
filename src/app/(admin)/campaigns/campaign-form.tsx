@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import { publicAssetUrl } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import { locales, type Locale } from "@/i18n/config";
+import type { CampaignTranslations } from "@/lib/campaign-text";
 import { saveCampaign } from "./actions";
 
 type Localized = Partial<Record<Locale, string>>;
@@ -40,6 +41,7 @@ export type CampaignFormValues = {
   eligibility: Localized;
   privacy_notice: Localized;
   allow_proof_upload: boolean;
+  translations: CampaignTranslations;
 };
 
 const STEPS = ["basics", "prize", "numbers", "dates", "payment"] as const;
@@ -256,6 +258,9 @@ export function CampaignForm({
           <Field label={t("campaigns.fields.description")} htmlFor="description">
             <Textarea id="description" name="description" rows={4} maxLength={4000} defaultValue={campaign?.description ?? ""} />
           </Field>
+          <Field label={`${t("campaigns.fields.description")} (Español, ${t("common.optional")})`} htmlFor="description_es">
+            <Textarea id="description_es" name="description_es" rows={3} maxLength={4000} defaultValue={campaign?.translations?.es?.description ?? ""} />
+          </Field>
         </div>
       </section>
 
@@ -267,6 +272,12 @@ export function CampaignForm({
           </Field>
           <Field label={t("campaigns.fields.prizeDescription")} htmlFor="prize_description">
             <Textarea id="prize_description" name="prize_description" rows={5} maxLength={4000} defaultValue={campaign?.prize_description ?? ""} />
+          </Field>
+          <Field label={`${t("campaigns.fields.prizeName")} (Español, ${t("common.optional")})`} htmlFor="prize_name_es">
+            <Input id="prize_name_es" name="prize_name_es" maxLength={200} defaultValue={campaign?.translations?.es?.prize_name ?? ""} />
+          </Field>
+          <Field label={`${t("campaigns.fields.prizeDescription")} (Español, ${t("common.optional")})`} htmlFor="prize_description_es">
+            <Textarea id="prize_description_es" name="prize_description_es" rows={4} maxLength={4000} defaultValue={campaign?.translations?.es?.prize_description ?? ""} />
           </Field>
         </div>
         <div className="space-y-2">

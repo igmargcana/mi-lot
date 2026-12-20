@@ -10,7 +10,7 @@ export const LIVE = ["reserved", "registered", "paid", "blocked"] as const;
 export type PublicState = "reserved" | "taken";
 
 const CAMPAIGN_COLUMNS =
-  "id, organization_id, name, slug, description, prize_name, prize_description, prize_image_path, ticket_price, digits, range_start, range_end, registration_opens_at, registration_closes_at, draw_at, contact_phone, whatsapp_number, payment_instructions, terms, eligibility, privacy_notice, status, reservation_minutes, max_numbers_per_registration, allow_proof_upload, organization:organizations(name, whatsapp_number, contact_phone)";
+  "id, organization_id, name, slug, description, prize_name, prize_description, prize_image_path, ticket_price, digits, range_start, range_end, registration_opens_at, registration_closes_at, draw_at, contact_phone, whatsapp_number, payment_instructions, terms, eligibility, privacy_notice, translations, status, reservation_minutes, max_numbers_per_registration, allow_proof_upload, organization:organizations(name, whatsapp_number, contact_phone)";
 
 /** Campaign as shown to the public, or null when it does not exist or is not public. Uses the server key. */
 export const getPublicCampaign = cache(async (slug: string) => {
