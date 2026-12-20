@@ -1,0 +1,89 @@
+{
+  "app": { "name": "MI LOT", "tagline": "Digitale loterijbeheerder" },
+  "common": {
+    "save": "Opslaan", "saving": "Opslaan…", "cancel": "Annuleren", "delete": "Verwijderen", "remove": "Verwijderen", "add": "Toevoegen",
+    "edit": "Bewerken", "yes": "Ja", "no": "Nee", "loading": "Laden…", "search": "Zoeken", "language": "Taal",
+    "theme": "Thema", "light": "Licht", "dark": "Donker", "system": "Systeem", "signOut": "Afmelden", "account": "Mijn account",
+    "active": "Actief", "inactive": "Inactief", "comingIn": "Komt in fase {phase}", "saved": "Opgeslagen.",
+    "close": "Sluiten", "back": "Terug", "required": "Verplicht", "optional": "optioneel", "none": "Geen"
+  },
+  "nav": {
+    "dashboard": "Dashboard", "campaigns": "Campagnes", "numbers": "Lotnummers", "register": "Snelle registratie",
+    "customers": "Klanten", "payments": "Betalingen", "designer": "Lotontwerper", "messages": "WhatsApp-berichten",
+    "results": "Uitslagen", "reports": "Rapporten", "users": "Gebruikers", "settings": "Instellingen", "more": "Meer", "menu": "Menu"
+  },
+  "roles": { "super_admin": "Superbeheerder", "admin": "Beheerder", "sales_agent": "Verkoper", "viewer": "Kijker" },
+  "auth": {
+    "loginTitle": "Aanmelden", "loginSubtitle": "Toegang voor medewerkers van MI LOT", "email": "E-mail", "password": "Wachtwoord",
+    "fullName": "Volledige naam", "signIn": "Aanmelden", "signingIn": "Aanmelden…", "forgot": "Wachtwoord vergeten?",
+    "noAccount": "Uitgenodigd door je organisatie?", "createAccount": "Maak je account aan",
+    "signupTitle": "Maak je account aan", "signupSubtitle": "Gebruik het e-mailadres waarop je beheerder je heeft uitgenodigd.",
+    "signUp": "Account aanmaken", "haveAccount": "Heb je al een account?", "checkEmail": "Bevestig je account via de e-mail die we stuurden en meld je daarna aan.",
+    "forgotTitle": "Wachtwoord herstellen", "forgotSubtitle": "We sturen je een link om een nieuw wachtwoord te kiezen.",
+    "sendLink": "Herstellink versturen", "linkSent": "Als er een account met dit e-mailadres is, is er een herstellink onderweg.",
+    "resetTitle": "Kies een nieuw wachtwoord", "newPassword": "Nieuw wachtwoord", "confirmPassword": "Bevestig wachtwoord",
+    "updatePassword": "Wachtwoord bijwerken", "passwordUpdated": "Wachtwoord bijgewerkt.", "passwordsDontMatch": "De wachtwoorden komen niet overeen.",
+    "passwordRule": "Minstens 10 tekens.", "invalidCredentials": "E-mail of wachtwoord is onjuist.",
+    "mfaTitle": "Verificatie in twee stappen", "mfaSubtitle": "Voer de 6-cijferige code uit je authenticator-app in.",
+    "code": "Code", "verify": "Verifiëren", "invalidCode": "Deze code is ongeldig. Probeer opnieuw.", "linkInvalid": "Deze link is ongeldig of verlopen. Vraag een nieuwe aan."
+  },
+  "setup": {
+    "title": "Je organisatie instellen", "subtitle": "Je bent de eerste gebruiker en wordt dus Superbeheerder.",
+    "orgName": "Naam organisatie", "orgSlug": "Korte naam voor links", "slugHint": "Kleine letters, cijfers en streepjes.",
+    "create": "Organisatie aanmaken", "noAccessTitle": "Nog geen toegang",
+    "noAccess": "Je account hoort nog niet bij een organisatie. Vraag een beheerder om {email} uit te nodigen en meld je opnieuw aan."
+  },
+  "dashboard": {
+    "title": "Dashboard", "campaign": "Campagne", "quickRegistration": "Snelle registratie", "createCampaign": "Campagne aanmaken",
+    "noCampaigns": "Nog geen campagnes", "noCampaignsHint": "Maak je eerste loterijcampagne aan om hier live verkoopcijfers te zien.",
+    "kpi": {
+      "total": "Totaal loten", "available": "Beschikbaar", "reserved": "Gereserveerd", "registered": "Geregistreerd", "paid": "Betaald",
+      "unpaid": "Onbetaald", "customers": "Klanten", "potential": "Mogelijke omzet", "actual": "Ontvangen omzet",
+      "outstanding": "Openstaand", "salesPct": "Verkoop"
+    },
+    "progress": "Verkoopvoortgang", "progressDetail": "{taken} van {sellable} nummers vergeven · {paid}% betaald",
+    "dailyRegistrations": "Registraties per dag (30 dagen)", "revenue": "Ontvangen omzet (30 dagen)",
+    "paymentStatus": "Betaalstatus", "recentRegistrations": "Recente registraties", "recentPayments": "Recente betalingen",
+    "expiring": "Reserveringen die binnen 24 uur verlopen", "nothingYet": "Nog niets.",
+    "reference": "Referentie", "customer": "Klant", "numbers": "Nummers", "amount": "Bedrag", "status": "Status",
+    "date": "Datum", "expires": "Verloopt", "registrations": "Registraties", "tickets": "Loten"
+  },
+  "paymentStatus": { "pending": "Openstaand", "partially_paid": "Deels betaald", "paid": "Betaald", "cancelled": "Geannuleerd", "refunded": "Terugbetaald" },
+  "campaignStatus": { "draft": "Concept", "active": "Actief", "paused": "Gepauzeerd", "sold_out": "Uitverkocht", "closed": "Gesloten", "completed": "Afgerond", "cancelled": "Geannuleerd" },
+  "users": {
+    "title": "Gebruikers", "subtitle": "Nodig medewerkers uit en kies wat ze mogen doen.", "invite": "Gebruiker uitnodigen", "email": "E-mail",
+    "role": "Rol", "inviteHint": "Heeft de persoon al een account, dan wordt die meteen toegevoegd. Anders bij aanmelding met dit e-mailadres.",
+    "added": "{email} is toegevoegd.", "invited": "Uitnodiging opgeslagen voor {email}.", "emailSent": "Er is een uitnodigingsmail verstuurd.",
+    "members": "Teamleden", "pending": "Openstaande uitnodigingen", "name": "Naam", "status": "Status", "actions": "Acties",
+    "deactivate": "Deactiveren", "activate": "Activeren", "revoke": "Intrekken", "you": "jij", "mfa": "2 stappen",
+    "deactivateConfirm": "Deze persoon verliest direct de toegang. Je kunt later weer activeren.",
+    "revokeConfirm": "De uitnodiging wordt verwijderd.", "roleHelp": {
+      "admin": "Beheert campagnes, klanten, sjablonen, betalingen, uitslagen en instellingen.",
+      "sales_agent": "Registreert klanten, reserveert nummers en boekt betalingen tot het verschuldigde bedrag.",
+      "viewer": "Alleen lezen: dashboards en rapporten."
+    }
+  },
+  "settings": {
+    "title": "Instellingen", "organization": "Organisatie", "orgName": "Naam organisatie", "contactPhone": "Contacttelefoon",
+    "whatsapp": "WhatsApp-nummer", "email": "Contact-e-mail", "address": "Adres", "defaultLanguage": "Standaardtaal",
+    "reservations": "Reserveringen en privacy", "reservationDefault": "Standaard reserveringstijd",
+    "retention": "Klantgegevens bewaren (maanden na einde campagne)", "maskPhone": "Telefoonnummers op loten afschermen",
+    "requireMfa": "Verificatie in twee stappen verplicht voor beheerders", "paymentMethods": "Betaalmethoden",
+    "methodName": "Naam", "methodKind": "Soort", "addMethod": "Betaalmethode toevoegen", "kind": { "cash": "Contant", "bank_transfer": "Bankoverschrijving", "other": "Anders" },
+    "instructions": "Instructies voor klanten", "durations": { "15": "15 minuten", "30": "30 minuten", "60": "1 uur", "1440": "24 uur", "2880": "48 uur" },
+    "adminOnly": "Alleen beheerders kunnen instellingen wijzigen."
+  },
+  "account": {
+    "title": "Mijn account", "profile": "Profiel", "phone": "Telefoon", "language": "Taal", "security": "Beveiliging",
+    "changePassword": "Wachtwoord wijzigen", "mfa": "Verificatie in twee stappen", "mfaOn": "Aan", "mfaOff": "Uit",
+    "mfaEnable": "Verificatie in twee stappen aanzetten", "mfaScan": "Scan deze QR-code met een authenticator-app (Google Authenticator, Microsoft Authenticator, 1Password) en voer de 6-cijferige code in.",
+    "mfaSecret": "Of voer deze sleutel handmatig in", "mfaEnabled": "Verificatie in twee stappen staat aan.", "mfaDisable": "Uitzetten",
+    "mfaDisabled": "Verificatie in twee stappen staat uit.", "mfaRequired": "Je organisatie vereist verificatie in twee stappen voor beheerders. Zet het aan om verder te gaan.",
+    "mfaDisableConfirm": "Je hebt dan alleen je wachtwoord nodig om je aan te melden."
+  },
+  "errors": {
+    "generic": "Er ging iets mis. Probeer het opnieuw.", "FORBIDDEN": "Je hebt geen toestemming hiervoor.",
+    "INVALID_EMAIL": "Voer een geldig e-mailadres in.", "CANNOT_DEMOTE_SELF": "Je kunt je eigen beheerdersrechten niet intrekken.",
+    "slugTaken": "Deze korte naam is al in gebruik.", "invalid": "Controleer de gemarkeerde velden."
+  }
+}

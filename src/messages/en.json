@@ -1,0 +1,89 @@
+{
+  "app": { "name": "MI LOT", "tagline": "Digital Raffle Manager" },
+  "common": {
+    "save": "Save", "saving": "Saving…", "cancel": "Cancel", "delete": "Delete", "remove": "Remove", "add": "Add",
+    "edit": "Edit", "yes": "Yes", "no": "No", "loading": "Loading…", "search": "Search", "language": "Language",
+    "theme": "Theme", "light": "Light", "dark": "Dark", "system": "System", "signOut": "Sign out", "account": "My account",
+    "active": "Active", "inactive": "Inactive", "comingIn": "Coming in phase {phase}", "saved": "Saved.",
+    "close": "Close", "back": "Back", "required": "Required", "optional": "optional", "none": "None"
+  },
+  "nav": {
+    "dashboard": "Dashboard", "campaigns": "Campaigns", "numbers": "Ticket Numbers", "register": "Quick Registration",
+    "customers": "Customers", "payments": "Payments", "designer": "Ticket Designer", "messages": "WhatsApp Messages",
+    "results": "Results", "reports": "Reports", "users": "Users", "settings": "Settings", "more": "More", "menu": "Menu"
+  },
+  "roles": { "super_admin": "Super Admin", "admin": "Administrator", "sales_agent": "Sales Agent", "viewer": "Viewer" },
+  "auth": {
+    "loginTitle": "Sign in", "loginSubtitle": "Staff access to MI LOT", "email": "Email", "password": "Password",
+    "fullName": "Full name", "signIn": "Sign in", "signingIn": "Signing in…", "forgot": "Forgot password?",
+    "noAccount": "Invited by your organization?", "createAccount": "Create your account",
+    "signupTitle": "Create your account", "signupSubtitle": "Use the email address your administrator invited.",
+    "signUp": "Create account", "haveAccount": "Already have an account?", "checkEmail": "Check your email to confirm your account, then sign in.",
+    "forgotTitle": "Reset your password", "forgotSubtitle": "We will email you a link to choose a new password.",
+    "sendLink": "Send reset link", "linkSent": "If an account exists for that email, a reset link is on its way.",
+    "resetTitle": "Choose a new password", "newPassword": "New password", "confirmPassword": "Confirm password",
+    "updatePassword": "Update password", "passwordUpdated": "Password updated.", "passwordsDontMatch": "The passwords do not match.",
+    "passwordRule": "At least 10 characters.", "invalidCredentials": "Email or password is incorrect.",
+    "mfaTitle": "Two-step verification", "mfaSubtitle": "Enter the 6-digit code from your authenticator app.",
+    "code": "Code", "verify": "Verify", "invalidCode": "That code is not valid. Try again.", "linkInvalid": "This link is invalid or has expired. Request a new one."
+  },
+  "setup": {
+    "title": "Set up your organization", "subtitle": "You are the first user, so you become the Super Admin.",
+    "orgName": "Organization name", "orgSlug": "Short name for links", "slugHint": "Lowercase letters, numbers and dashes.",
+    "create": "Create organization", "noAccessTitle": "No access yet",
+    "noAccess": "Your account is not part of an organization. Ask an administrator to invite {email}, then sign in again."
+  },
+  "dashboard": {
+    "title": "Dashboard", "campaign": "Campaign", "quickRegistration": "Quick Registration", "createCampaign": "Create Campaign",
+    "noCampaigns": "No campaigns yet", "noCampaignsHint": "Create your first raffle campaign to see live sales figures here.",
+    "kpi": {
+      "total": "Total tickets", "available": "Available", "reserved": "Reserved", "registered": "Registered", "paid": "Paid",
+      "unpaid": "Unpaid", "customers": "Customers", "potential": "Potential revenue", "actual": "Revenue received",
+      "outstanding": "Outstanding", "salesPct": "Sales"
+    },
+    "progress": "Sales progress", "progressDetail": "{taken} of {sellable} numbers taken · {paid}% paid",
+    "dailyRegistrations": "Daily registrations (30 days)", "revenue": "Revenue received (30 days)",
+    "paymentStatus": "Payment status", "recentRegistrations": "Recent registrations", "recentPayments": "Recent payments",
+    "expiring": "Reservations expiring in 24 hours", "nothingYet": "Nothing yet.",
+    "reference": "Reference", "customer": "Customer", "numbers": "Numbers", "amount": "Amount", "status": "Status",
+    "date": "Date", "expires": "Expires", "registrations": "Registrations", "tickets": "Tickets"
+  },
+  "paymentStatus": { "pending": "Pending", "partially_paid": "Partially paid", "paid": "Paid", "cancelled": "Cancelled", "refunded": "Refunded" },
+  "campaignStatus": { "draft": "Draft", "active": "Active", "paused": "Paused", "sold_out": "Sold out", "closed": "Closed", "completed": "Completed", "cancelled": "Cancelled" },
+  "users": {
+    "title": "Users", "subtitle": "Invite staff and choose what they can do.", "invite": "Invite user", "email": "Email",
+    "role": "Role", "inviteHint": "If they already have an account they are added at once. Otherwise they join when they sign up with this email.",
+    "added": "{email} was added.", "invited": "Invitation saved for {email}.", "emailSent": "An invitation email was sent.",
+    "members": "Team members", "pending": "Pending invitations", "name": "Name", "status": "Status", "actions": "Actions",
+    "deactivate": "Deactivate", "activate": "Activate", "revoke": "Revoke", "you": "you", "mfa": "2-step",
+    "deactivateConfirm": "This person will lose access immediately. You can reactivate them later.",
+    "revokeConfirm": "The invitation will be removed.", "roleHelp": {
+      "admin": "Manages campaigns, customers, templates, payments, results and settings.",
+      "sales_agent": "Registers customers, reserves numbers and records payments up to the amount due.",
+      "viewer": "Read-only access to dashboards and reports."
+    }
+  },
+  "settings": {
+    "title": "Settings", "organization": "Organization", "orgName": "Organization name", "contactPhone": "Contact phone",
+    "whatsapp": "WhatsApp number", "email": "Contact email", "address": "Address", "defaultLanguage": "Default language",
+    "reservations": "Reservations and privacy", "reservationDefault": "Default reservation time",
+    "retention": "Keep customer details for (months after a campaign ends)", "maskPhone": "Mask phone numbers on tickets",
+    "requireMfa": "Require two-step verification for administrators", "paymentMethods": "Payment methods",
+    "methodName": "Name", "methodKind": "Type", "addMethod": "Add payment method", "kind": { "cash": "Cash", "bank_transfer": "Bank transfer", "other": "Other" },
+    "instructions": "Instructions shown to customers", "durations": { "15": "15 minutes", "30": "30 minutes", "60": "1 hour", "1440": "24 hours", "2880": "48 hours" },
+    "adminOnly": "Only administrators can change settings."
+  },
+  "account": {
+    "title": "My account", "profile": "Profile", "phone": "Phone", "language": "Language", "security": "Security",
+    "changePassword": "Change password", "mfa": "Two-step verification", "mfaOn": "On", "mfaOff": "Off",
+    "mfaEnable": "Turn on two-step verification", "mfaScan": "Scan this QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password), then enter the 6-digit code.",
+    "mfaSecret": "Or enter this key manually", "mfaEnabled": "Two-step verification is on.", "mfaDisable": "Turn off",
+    "mfaDisabled": "Two-step verification is off.", "mfaRequired": "Your organization requires two-step verification for administrators. Turn it on to continue.",
+    "mfaDisableConfirm": "You will only need your password to sign in."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.", "FORBIDDEN": "You do not have permission to do that.",
+    "INVALID_EMAIL": "Enter a valid email address.", "CANNOT_DEMOTE_SELF": "You cannot remove your own administrator access.",
+    "slugTaken": "That short name is already in use.", "invalid": "Please check the highlighted fields."
+  }
+}

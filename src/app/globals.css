@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* MI LOT brand: dark navy, gold, white, emerald */
+:root {
+  --navy: #0b1f3a;
+  --gold: #c9a227;
+  --emerald: #0f9d6b;
+
+  --background: #f7f8fb;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --primary: #0b1f3a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f6;
+  --secondary-foreground: #0b1f3a;
+  --muted: #eef1f6;
+  --muted-foreground: #5b6b82;
+  --accent: #eef1f6;
+  --accent-foreground: #0b1f3a;
+  --destructive: #c62828;
+  --border: #dde3ec;
+  --input: #cfd7e3;
+  --ring: #c9a227;
+  --sidebar: #0b1f3a;
+  --sidebar-foreground: #e6ebf3;
+  --gold-foreground: #7a5f0b;
+  --radius: 0.6rem;
+}
+
+.dark {
+  --background: #07111f;
+  --foreground: #e8edf5;
+  --card: #0d1b2e;
+  --card-foreground: #e8edf5;
+  --primary: #c9a227;
+  --primary-foreground: #0b1f3a;
+  --secondary: #16263d;
+  --secondary-foreground: #e8edf5;
+  --muted: #16263d;
+  --muted-foreground: #93a3ba;
+  --accent: #1b2e49;
+  --accent-foreground: #e8edf5;
+  --destructive: #ef5350;
+  --border: #1f3350;
+  --input: #2a4062;
+  --ring: #c9a227;
+  --sidebar: #050d19;
+  --sidebar-foreground: #e6ebf3;
+  --gold-foreground: #f0d77a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-emerald: var(--emerald);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
